@@ -1,5 +1,6 @@
 <script setup>
   import AddComment from '../components/AddComment.vue';
+  import { useGlobalStore } from '../stores/global';
   import { useRoute } from 'vue-router';
   import { ref, onMounted } from 'vue';
   import { Notyf } from 'notyf';
@@ -7,6 +8,7 @@
 
   const route = useRoute();
   const notyf = new Notyf();
+  const { user } = useGlobalStore();
 
   const title = ref("");
   const director = ref("");
@@ -15,6 +17,7 @@
   const genre = ref("");
   const comments = ref([]);
 
+console.log(user)
   const fetchMovie = async () => {
 
     try {
@@ -62,7 +65,7 @@
           </p>
 
           <div class="mt-5 pt-4 border-top">
-              <AddComment v-if="user" :movieId="route.params.id" @commentAdded="fetchMovie" />
+              <AddComment v-if="user.email" :movieId="route.params.id" @commentAdded="fetchMovie" />
             <div v-else class="alert alert-warning py-2 small mt-4">
               Please <router-link to="/login">login</router-link> to leave a comment.
             </div>

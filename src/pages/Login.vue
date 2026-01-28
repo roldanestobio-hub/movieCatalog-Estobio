@@ -12,7 +12,7 @@
 	const notyf = new Notyf();
 
 	const { getUserDetails, user } = useGlobalStore();
-
+	console.log(user)
 	const email = ref("");
 	const password = ref("");
 	const isEnabled = ref(false);
